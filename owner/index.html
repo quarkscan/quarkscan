@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><title>Owner panel | QuarkScan</title><meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.ico"><link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="__OWNER__/owner.css"></head>
+<body class="own"><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" target="_blank" rel="noopener noreferrer"><img src="/assets/logo-96.png" alt="" width="36" height="36"><span>QuarkScan</span></a><div class="me"><span class="who mono" id="who" hidden></span><button class="ghost sm" id="signOut" type="button" hidden>Sign out</button></div></div></header>
+<main id="main" class="page"><div class="wrap">
+
+<section id="gate">
+  <h1>Owner panel</h1>
+  <p class="sub" id="gateTxt">Connect the owner wallet and sign one message. Signing is free and sends nothing.</p>
+  <p class="go"><button id="connect" type="button">Connect wallet</button></p>
+  <p class="msg" id="gateMsg" role="status"></p>
+  <p class="note">Robinhood Chain (chain 4663). Your wallet signs every transaction itself. This server never holds a key.</p>
+</section>
+
+<div id="app" hidden>
+  <h1>Owner panel</h1>
+  <p class="sub">Three steps, in order. Each one opens your wallet to confirm, and a burn is recorded only after its receipt shows coins arriving at 0x…dEaD.</p>
+  <ol class="steps"><li id="st1">Post the contract address</li><li id="st2">Buy back and burn</li><li id="st3">Dev burn</li></ol>
+  <p class="msg" id="topMsg" role="status"></p>
+
+  <div class="stats">
+    <div><p>Contract address on the site</p><div class="big" id="sCa">Not posted</div></div>
+    <div><p>Burned so far</p><div class="big" id="sBurned">0</div></div>
+    <div><p>Buybacks</p><div class="big" id="sBuys">0</div></div>
+    <div><p>ETH price on Robinhood Chain</p><div class="big" id="sEth">–</div></div>
+  </div>
+
+  <div class="cards">
+    <section class="card wide" aria-labelledby="h1c">
+      <div class="hd"><h2 id="h1c"><i>1</i>Post the contract address</h2><span class="state" id="caState"></span></div>
+      <p class="say">Paste the address of the coin you launched on Pons. It is checked against the Pons v2 factory, and only a coin Pons v2 launched is accepted. Saving shows it on the home page with a copy button and a link to the coin’s own launch check. Saving an empty field takes it off the site again.</p>
+      <form id="caForm" class="field" autocomplete="off"><label for="ca" class="vh">Contract address</label><input id="ca" name="ca" placeholder="0x… contract address" spellcheck="false" autocomplete="off"><button id="caSave">Save and post</button></form>
+      <p class="msg" id="caMsg" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h2c">
+      <div class="hd"><h2 id="h2c"><i>2</i>Buy back and burn</h2></div>
+      <p class="say">Enter dollars. They are turned into ETH at the price in the ETH/USDG pool on Robinhood Chain. One transaction from your wallet buys the coin on Pons, on its curve before graduation or in its pool after, and delivers every coin bought straight to 0x…dEaD. If the price moves more than 5% before it lands, the transaction cancels and only gas is spent.</p>
+      <div class="chips" id="chips" role="group" aria-label="Amount in dollars"><button type="button" class="ghost" data-usd="5">$5</button><button type="button" class="ghost" data-usd="10">$10</button><button type="button" class="ghost" data-usd="25">$25</button><button type="button" class="ghost" data-usd="50">$50</button><button type="button" class="ghost" data-usd="100">$100</button></div>
+      <form id="buyForm" class="field" autocomplete="off"><label for="usd" class="vh">Amount in dollars</label><input id="usd" name="usd" inputmode="decimal" placeholder="Dollars, for example 15" autocomplete="off"><button id="quoteBtn" class="ghost">Check the price</button></form>
+      <p class="hint" id="maxUsd"></p>
+      <dl class="quote" id="quote" hidden></dl>
+      <p class="go"><button id="buyBtn" type="button" disabled>Buy and burn</button></p>
+      <p class="msg" id="buyMsg" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h3c">
+      <div class="hd"><h2 id="h3c"><i>3</i>Dev burn</h2></div>
+      <p class="say">Sends coins from this wallet to 0x…dEaD with one transfer. Leave the amount empty to burn everything this wallet holds. This cannot be undone. On Pons the deployer only holds coins after a dev buy at launch.</p>
+      <form id="devForm" class="field" autocomplete="off"><label for="devAmt" class="vh">Coins to burn</label><input id="devAmt" name="amount" inputmode="decimal" placeholder="Coins to burn, empty for all" autocomplete="off"><button id="devCheck" class="ghost">Check balance</button></form>
+      <p class="hint" id="devBal"></p>
+      <dl class="quote" id="devQuote" hidden></dl>
+      <p class="go"><button id="devBtn" type="button" class="hot" disabled>Burn</button></p>
+      <p class="msg" id="devMsg" role="status"></p>
+    </section>
+
+    <section class="card wide" aria-labelledby="h4c">
+      <div class="hd"><h2 id="h4c">Recorded burns</h2><button class="ghost sm" id="refresh" type="button">Refresh</button></div>
+      <p class="say">This is the list the home page shows. Each line was read from the transaction’s receipt.</p>
+      <div class="tbl"><table><thead><tr><th>When</th><th>What</th><th class="num">Burned</th><th class="num opt">Paid</th><th class="num">Transaction</th></tr></thead><tbody id="hist"></tbody></table></div>
+      <p class="note" id="noHist">Nothing has been burned yet.</p>
+      <details><summary>Record a burn sent from another app</summary>
+        <p class="say">Paste the transaction hash. It is counted only if the owner wallet sent it and coins reached 0x…dEaD in it.</p>
+        <form id="recForm" class="field" autocomplete="off"><label for="recHash" class="vh">Transaction hash</label><input id="recHash" placeholder="0x… transaction hash" spellcheck="false" autocomplete="off"><button id="recBtn" class="ghost">Record</button></form>
+        <p class="msg" id="recMsg" role="status"></p>
+      </details>
+      <details><summary>Activity log</summary><ul class="log" id="log"></ul></details>
+    </section>
+  </div>
+</div>
+
+</div></main>
+<script src="__OWNER__/owner.js"></script></body></html>
