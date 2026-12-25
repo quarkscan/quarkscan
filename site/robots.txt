@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /api/panel/
 
 Sitemap: https://quarkscan.xyz/sitemap.xml
