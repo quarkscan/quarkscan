@@ -21,6 +21,8 @@
 | **A coin report.** Who was linked, what they bought, what they still hold. | **Launches.** Every checked launch on one line: bought above, still held below. |
 | <img src="docs/img/repeats.jpg" alt="Wallets that came back"> | <img src="docs/img/method.jpg" alt="How it decides"> |
 | **Repeats.** The same wallet inside several launches. | **Method.** The four fixed rules. |
+| <img src="docs/img/comes-back.jpg" alt="Then it comes back"> | <img src="docs/img/coin.jpg" alt="The coin"> |
+| **Then it comes back.** The same wallet, launch after launch. | **The coin.** Not launched yet; its address will be posted on the site first. |
 
 ## How it decides two wallets are linked
 
