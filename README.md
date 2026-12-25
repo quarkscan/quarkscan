@@ -49,7 +49,7 @@ JSON over HTTPS, no key, 20 checks a minute per address.
 
 ## Brand
 
-<img src="brand/logo-512.png" alt="QuarkScan logo" width="120" align="left">
+<img src="brand/coin-avatar-1024.png" alt="The QuarkScan coin" width="120" align="left">
 
 The logo, the banners and the crystal pictures are in [`brand/`](brand), [`site/assets/`](site/assets) and [`src/art/`](src/art). The atom on the site is not a picture: it is drawn live in 3D by [`src/scene.js`](src/scene.js) (three crystal lenses cut into shards, three light orbits, a core and the red beam).
 
@@ -57,10 +57,9 @@ The logo, the banners and the crystal pictures are in [`brand/`](brand), [`site/
 
 | Element | File |
 |---|---|
-| Logo | `brand/logo-1024.png`, `brand/logo-512.png` |
-| Banner | `brand/banner-1500x500.jpg`, `brand/banner-calm-1500x500.jpg` |
+| Banner | `brand/banner-coin-1500x500.png` |
 | Share card | `site/assets/og.png` |
-| Coin | `brand/coin-front-1200.jpg`, `brand/coin-back-1200.jpg`, `brand/coin-avatar-1024.png`, `brand/banner-coin-1500x500.png`; on the site `site/assets/coin-spin.webm`, `site/assets/coin-still.webp` |
+| Coin | `brand/coin-front-1200.jpg`, `brand/coin-back-1200.jpg`, `brand/coin-avatar-1024.png` (the avatar); on the site `site/assets/coin-spin.webm`, `site/assets/coin-still.webp` |
 | Space backdrop | `site/assets/fx-space.webp` (source `src/art/space-wide.jpg`), drawn live by `site/space.js` |
 | Crystal shards (page corners) | `site/assets/fx-shards.webp`, `fx-shard.webp`, `fx-burst.webp` |
 | Light beam (footer) | `site/assets/fx-beam.webp` |
