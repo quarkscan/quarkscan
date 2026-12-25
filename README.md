@@ -60,6 +60,8 @@ The logo, the banners and the crystal pictures are in [`brand/`](brand), [`site/
 | Logo | `brand/logo-1024.png`, `brand/logo-512.png` |
 | Banner | `brand/banner-1500x500.jpg`, `brand/banner-calm-1500x500.jpg` |
 | Share card | `site/assets/og.png` |
+| Coin | `brand/coin-front-1200.jpg`, `brand/coin-back-1200.jpg`, `brand/coin-avatar-1024.png`, `brand/banner-coin-1500x500.png`; on the site `site/assets/coin-spin.webm`, `site/assets/coin-still.webp` |
+| Space backdrop | `site/assets/fx-space.webp` (source `src/art/space-wide.jpg`), drawn live by `site/space.js` |
 | Crystal shards (page corners) | `site/assets/fx-shards.webp`, `fx-shard.webp`, `fx-burst.webp` |
 | Light beam (footer) | `site/assets/fx-beam.webp` |
 | Crystal interior (refracted inside the 3D atom) | `site/assets/fx-gem.webp`, `fx-gem-2k.webp` |
