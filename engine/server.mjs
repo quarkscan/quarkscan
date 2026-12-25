@@ -2,7 +2,7 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 import { scan, NotFound } from './scan.mjs'; import { state, stats, remember, loop, save, repeats, before } from './watch.mjs';
 import { door, panelOn } from './owner.mjs'; import { publicView } from './panel.mjs';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site'), PORT = Number(process.env.PORT || 5510), HOST = process.env.HOST || '127.0.0.1';
-const TYPE = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.ico': 'image/x-icon' };
+const TYPE = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webm': 'video/webm', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.ico': 'image/x-icon' };
 const SAFE = { 'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'", 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-frame-options': 'DENY', 'permissions-policy': 'camera=(), microphone=(), geolocation=()' };
 const PAGES = { '/': 'index.html', '/launches': 'launches.html', '/repeat': 'repeat.html', '/method': 'method.html', '/api': 'api.html' }, cache = new Map(), busy = new Map(), hits = new Map(); let live = 0;
 // per-address counters in a rolling minute; the map is capped so a flood of addresses cannot grow it without end
@@ -55,7 +55,7 @@ http.createServer(async (q, s) => {
     if (name.startsWith('/api/')) return await api(q, s, u);
     let rel = PAGES[name] || (/^\/t\/0x[0-9a-f]{40}$/i.test(name) ? 'report.html' : name.slice(1)), full = path.join(ROOT, rel), code = 200;
     if (!full.startsWith(ROOT + path.sep) || /(^|[\\/])\./.test(rel) || !TYPE[path.extname(full)] || !fs.existsSync(full)) { full = path.join(ROOT, '404.html'); code = 404; }
-    const f = file(full), ext = path.extname(full), gz = f.z && /gzip/.test(q.headers['accept-encoding'] || ''), h = { ...SAFE, 'content-type': TYPE[ext], etag: f.tag, 'cache-control': /woff2|png|jpg|webp/.test(ext) ? 'public, max-age=604800' : 'no-cache', vary: 'accept-encoding' };
+    const f = file(full), ext = path.extname(full), gz = f.z && /gzip/.test(q.headers['accept-encoding'] || ''), h = { ...SAFE, 'content-type': TYPE[ext], etag: f.tag, 'cache-control': /woff2|png|jpg|webp|webm/.test(ext) ? 'public, max-age=604800' : 'no-cache', vary: 'accept-encoding' };
     if (code === 200 && q.headers['if-none-match'] === f.tag) { s.writeHead(304, h); return s.end(); }
     if (gz) h['content-encoding'] = 'gzip'; s.writeHead(code, h); s.end(q.method === 'HEAD' ? undefined : gz ? f.z : f.b);
   } catch (e) { console.error('[http]', e.message); if (!s.headersSent) s.writeHead(500, SAFE); s.end('Something went wrong'); }
