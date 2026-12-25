@@ -1,0 +1,3 @@
+import { $, get, form, ago, num } from '/ui.js'; import { card } from '/crew.js'; form(); let was = '';
+async function load() { try { const r = await get('/api/repeat'), k = JSON.stringify([r.launchers, r.buyers].map((l) => l.map((g) => [g.id, g.launches, g.emptied]))); $('#sum').textContent = `Found among ${num(r.checked)} launches checked since ${ago(r.since)}.`; if (k === was) return; was = k; $('#launchers').replaceChildren(...r.launchers.map((g) => card(g))); $('#buyers').replaceChildren(...r.buyers.map((g) => card(g))); $('#nol').hidden = r.launchers.length > 0; $('#nob').hidden = r.buyers.length > 0; } catch (e) { if (!was) $('#sum').textContent = e.message; } }
+load(); setInterval(() => { if (!document.hidden) load(); }, 30000);

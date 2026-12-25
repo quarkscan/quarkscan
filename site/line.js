@@ -1,0 +1,23 @@
+// The red beam from the logo, used as a time axis: up is what linked wallets bought at launch, down is what they still hold.
+import { el, pc, ago, label } from '/ui.js';
+const COL = { heavy: '255,67,38', found: '255,176,58', small: '63,155,255', none: '150,160,172' }, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export function line(box) {
+  const c = el('canvas', { 'aria-hidden': 'true' }), tip = el('div', { class: 'tip' }), g = c.getContext('2d'); box.append(c, tip); let L = [], P = [], from = 0, to = 1, grow = calm ? 1 : 0, seen = false, near = null, run = 0;
+  const Y = (v) => Math.sqrt(Math.min(v, 60) / 60);
+  function draw() {
+    const w = c.clientWidth, h = c.clientHeight, q = Math.min(devicePixelRatio || 1, 2); if (!w) return; if (c.width !== Math.round(w * q)) { c.width = Math.round(w * q); c.height = Math.round(h * q); } g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, w, h);
+    const mid = h * .66, R = w < 600 ? 2.6 : 4.4, up = mid - 26, down = h - mid - 40; g.font = '14px "Geist Mono", monospace'; g.textBaseline = 'middle';
+    for (const v of [10, 25, 50]) { const y = mid - Y(v) * up; g.strokeStyle = 'rgba(255,255,255,.08)'; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); g.fillStyle = '#9199a3'; g.fillText(v + '%', 0, y - 11); }
+    g.globalCompositeOperation = 'lighter'; const gr = g.createLinearGradient(0, mid - 26, 0, mid + 26); gr.addColorStop(0, 'rgba(255,50,20,0)'); gr.addColorStop(.5, 'rgba(255,60,28,.36)'); gr.addColorStop(1, 'rgba(255,50,20,0)'); g.fillStyle = gr; g.fillRect(0, mid - 26, w * Math.min(1, grow * 1.6), 52); g.fillStyle = 'rgba(255,150,120,.95)'; g.fillRect(0, mid - .75, w * Math.min(1, grow * 1.6), 1.5);
+    P = L.map((x) => { const X = 40 + (x.time - from) / (to - from || 1) * (w - 54), k = Math.min(1, Math.max(0, grow * 1.9 - X / w * .9)), e = 1 - (1 - k) ** 3; return { x, X, y: mid - Y(x.share) * up * e, d: mid + Y(x.held) * down * e, e }; });
+    for (const p of P) { const k = COL[p.x.level], on = p === near; if (!p.e) continue; if (p.x.share > 0) { const s = g.createLinearGradient(0, mid, 0, p.y); s.addColorStop(0, `rgba(${k},.10)`); s.addColorStop(1, `rgba(${k},${on ? 1 : .7})`); g.strokeStyle = s; g.lineWidth = on ? 2.5 : 1.3; g.beginPath(); g.moveTo(p.X, mid); g.lineTo(p.X, p.y); g.stroke(); if (p.d > mid + 1) { g.strokeStyle = `rgba(${k},.55)`; g.beginPath(); g.moveTo(p.X, mid); g.lineTo(p.X, p.d); g.stroke(); } }
+      const r = p.x.share ? 3 + Math.sqrt(p.x.wallets) * .9 : 1.4; if (p.x.share >= 5 || on) { const a = g.createRadialGradient(p.X, p.y, 0, p.X, p.y, r * R); a.addColorStop(0, `rgba(${k},.55)`); a.addColorStop(1, `rgba(${k},0)`); g.fillStyle = a; g.fillRect(p.X - r * R, p.y - r * R, r * R * 2, r * R * 2); } g.fillStyle = p.x.share ? '#fff' : `rgba(${k},${on ? 1 : .75})`; g.beginPath(); g.arc(p.X, p.x.share ? p.y : mid, on ? r + 1.5 : p.x.share ? r * .62 : r, 0, 7); g.fill(); }
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = '#9199a3'; g.textAlign = 'left'; g.fillText(ago(from), 0, h - 10); g.textAlign = 'right'; g.fillText('now', w, h - 10); g.textAlign = 'left';
+  }
+  function step() { grow = Math.min(1, grow + 1 / 95); draw(); if (grow < 1) run = requestAnimationFrame(step); else run = 0; }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) { seen = true; if (grow < 1) step(); else draw(); } }, { threshold: .25 }).observe(c); addEventListener('resize', draw);
+  const pick = (e) => { const b = c.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let m = null, s = 34; for (const p of P) { const d = Math.hypot(p.X - x, (p.x.share ? Math.max(p.y - y, Math.min(0, p.d - y), 0) : p.y - y) * .5) - Math.min(p.x.share, 20) * .5; if (d < s) { s = d; m = p; } } return m; };
+  c.addEventListener('pointermove', (e) => { const m = pick(e); if (m !== near) { near = m; if (!run) draw(); } if (!m) { tip.style.opacity = 0; c.style.cursor = ''; return; } c.style.cursor = 'pointer'; tip.replaceChildren(el('b', { text: m.x.symbol || 'No symbol' }), m.x.share ? `${pc(m.x.share)} bought, ${m.x.held ? pc(m.x.held) : '0%'} still held` : 'No linked wallets found', el('br'), el('em', { text: `${label(m.x)}, ${ago(m.x.time)}` })); const w = c.clientWidth, t = tip.offsetWidth; tip.style.opacity = 1; tip.style.transform = `translate(${Math.min(w - t, Math.max(0, m.X - t / 2))}px,${Math.max(0, m.y - 104)}px)`; });
+  c.addEventListener('pointerleave', () => { near = null; tip.style.opacity = 0; if (!run) draw(); }); c.addEventListener('click', (e) => { const m = pick(e); if (m) location.href = '/t/' + m.x.token; });
+  return (list, since) => { L = [...list].sort((a, b) => a.share - b.share); from = since; to = Date.now() / 1000; if (seen && !run) draw(); };
+}
