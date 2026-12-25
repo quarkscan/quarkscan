@@ -9,6 +9,19 @@
 - Fixed rules, no AI, no score. Every line in a report links to the transaction behind it.
 - Read only: the server holds no keys and signs nothing.
 
+## What it looks like
+
+<p align="center"><img src="docs/img/hero.jpg" alt="QuarkScan home: the crystal atom" width="100%"></p>
+
+| | |
+|---|---|
+| <img src="docs/img/one-buy.jpg" alt="It looks like one buy"> | <img src="docs/img/five-wallets.jpg" alt="Five wallets, one transaction"> |
+| **It looks like one buy.** The launch block, as most people see it. | **Five wallets. One transaction.** The atom opens and each electron becomes one linked wallet. |
+| <img src="docs/img/report.jpg" alt="A coin report"> | <img src="docs/img/launches.jpg" alt="Every launch on one line"> |
+| **A coin report.** Who was linked, what they bought, what they still hold. | **Launches.** Every checked launch on one line: bought above, still held below. |
+| <img src="docs/img/repeats.jpg" alt="Wallets that came back"> | <img src="docs/img/method.jpg" alt="How it decides"> |
+| **Repeats.** The same wallet inside several launches. | **Method.** The four fixed rules. |
+
 ## How it decides two wallets are linked
 
 1. **One transaction, several wallets.** A single buy that hands coins to more than one wallet.
@@ -33,6 +46,24 @@ JSON over HTTPS, no key, 20 checks a minute per address.
 - [API](docs/API.md): every endpoint and every error
 - [Deploying](docs/DEPLOY.md): running it on your own server, and all settings
 - [Security](SECURITY.md): how to report a problem
+
+## Brand
+
+<img src="brand/logo-512.png" alt="QuarkScan logo" width="120" align="left">
+
+The logo, the banners and the crystal pictures are in [`brand/`](brand), [`site/assets/`](site/assets) and [`src/art/`](src/art). The atom on the site is not a picture: it is drawn live in 3D by [`src/scene.js`](src/scene.js) (three crystal lenses cut into shards, three light orbits, a core and the red beam).
+
+<br clear="left">
+
+| Element | File |
+|---|---|
+| Logo | `brand/logo-1024.png`, `brand/logo-512.png` |
+| Banner | `brand/banner-1500x500.jpg`, `brand/banner-calm-1500x500.jpg` |
+| Share card | `site/assets/og.png` |
+| Crystal shards (page corners) | `site/assets/fx-shards.webp`, `fx-shard.webp`, `fx-burst.webp` |
+| Light beam (footer) | `site/assets/fx-beam.webp` |
+| Crystal interior (refracted inside the 3D atom) | `site/assets/fx-gem.webp`, `fx-gem-2k.webp` |
+| Fonts | Archivo, Geist, Geist Mono in `site/fonts/` |
 
 ## Run it yourself
 
