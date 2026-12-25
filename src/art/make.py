@@ -28,3 +28,6 @@ g=Image.open(os.path.join(A,'gem-inside.jpg')).convert('RGB'); w,h=g.size; g=g.c
 
 # desktop: the same crop at its native size, so facets stay sharp on large screens
 g2=Image.open(os.path.join(A,'gem-inside.jpg')).convert('RGB'); w,h=g2.size; g2=g2.crop((0,0,int(w*.88),int(h*.88))); p=os.path.join(OUT,'fx-gem-2k.webp'); g2.save(p,'WEBP',quality=86,method=6); print('fx-gem-2k.webp',g2.size,os.path.getsize(p)//1024,'KB')
+
+# deep space behind the lower sections: site/space.js lets the gas flow and adds twinkling stars on top of this picture
+s=Image.open(os.path.join(A,'space-wide.jpg')).convert('RGB').resize((1920,1080),Image.LANCZOS); p=os.path.join(OUT,'fx-space.webp'); s.save(p,'WEBP',quality=80,method=6); print('fx-space.webp',s.size,os.path.getsize(p)//1024,'KB')
