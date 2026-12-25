@@ -2,11 +2,10 @@ node_modules/
 data/
 secrets/
 local/
-deploy/
 konten-x/
 test/shots/
-src/art/*.jpg
 site/assets/source-logo.jpg
 BUKA-QUARKSCAN.cmd
 *.env
 .env*
+!.env.example

@@ -27,6 +27,13 @@ JSON over HTTPS, no key, 20 checks a minute per address.
     GET https://quarkscan.xyz/api/repeat             wallets seen in several launches
     GET https://quarkscan.xyz/api/stats              totals
 
+## Docs
+
+- [How it decides](docs/METHOD.md): the rules, the result names, and what it cannot see
+- [API](docs/API.md): every endpoint and every error
+- [Deploying](docs/DEPLOY.md): running it on your own server, and all settings
+- [Security](SECURITY.md): how to report a problem
+
 ## Run it yourself
 
     npm install
@@ -35,7 +42,7 @@ JSON over HTTPS, no key, 20 checks a minute per address.
     node test/site.cjs   # real browser, needs playwright and a running server
     python build.py https://your.domain   # rebuild the pages
 
-The crystal pictures in `site/assets` were cut from larger source images by `src/art/make.py`; the sources are not in this repository.
+The crystal pictures in `site/assets` are cut from the source images in `src/art` by `src/art/make.py`.
 
 The 3D atom lives in `src/scene.js`. After changing it: `npx esbuild src/scene.js --bundle --minify --format=esm --outfile=site/scene.js`. The other scripts and `style.css` are used as they are.
 
