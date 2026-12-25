@@ -17,4 +17,4 @@ function peek(r) { const WHY = { batch: 'Same transaction', signer: 'Same signer
 if (intro) { A.jump({ split: .85, dim: 0, beam: 0 }); setTimeout(scroll, 2700); }
 load(); setInterval(() => { if (!document.hidden) load(); }, 20000); scroll();
 { const c = $('#apicopy'); if (c) c.onclick = () => navigator.clipboard.writeText($('#apicmd').textContent).then(() => { c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy'; }, 1400); }).catch(() => {}); }
-import('/space.js').catch(() => {});
+

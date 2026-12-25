@@ -176,3 +176,11 @@ html{scroll-padding-top:96px}
 .coinart.live video{opacity:1}
 .coinart.live img{opacity:0;transition:opacity .5s .2s}
 @media(max-width:900px){.coinsec{grid-template-columns:1fr}.coinart{order:-1;width:min(78vw,380px)}}
+
+/* deep space is now one fixed layer behind every page; the atom's canvas blends over it */
+.space{position:fixed;inset:0;height:100lvh;margin:0;z-index:-2;opacity:1}
+.space:after{background:linear-gradient(90deg,rgba(0,0,0,.56),rgba(0,0,0,.2) 55%,rgba(0,0,0,.34)),linear-gradient(rgba(0,0,0,.35),transparent 30%)}
+html.sp .stage{mix-blend-mode:screen;will-change:opacity}
+html.sp .solid{background:transparent}
+html.sp .fade,html.sp .fade.up{background:none}
+html.sp footer{background:rgba(0,0,0,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}

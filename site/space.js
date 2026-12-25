@@ -1,7 +1,11 @@
-// Deep space behind the lower sections of the home page. One picture of a nebula, drawn on a single quad:
+// Deep space behind every page, from the first screen down. One picture of a nebula, drawn on a single quad:
 // the gas flows slowly, stars on two depths twinkle, and both shift a little with the scroll and the pointer.
-const box = document.querySelector('.space'), cv = box && box.querySelector('canvas'), host = box && box.parentElement;
-const gl = cv && cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+const box = document.createElement('div'), cv = document.createElement('canvas'); box.className = 'space'; box.setAttribute('aria-hidden', 'true'); box.append(cv); document.body.prepend(box); document.documentElement.classList.add('sp');
+// the atom's canvas sits on top of it; where the page has solid sections the atom fades out and comes back after them
+const stage = document.querySelector('.stage'), solid = document.querySelector('.solid'), cl = (v) => Math.max(0, Math.min(1, v));
+function veil() { if (!stage || !solid) return; const r = solid.getBoundingClientRect(), vh = innerHeight; stage.style.opacity = Math.max(cl((r.top - vh * .3) / (vh * .55)), cl((vh * .7 - r.bottom) / (vh * .5))); }
+veil(); addEventListener('scroll', veil, { passive: true }); addEventListener('resize', veil);
+const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
 const VS = `#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 const FS = `#version 300 es
@@ -20,6 +24,8 @@ vec3 a=texture(tex,p+.5).rgb,b=texture(tex,w+.5).rgb;vec3 col=mix(a,b,k);
 col*=1.+k*(.55*(fbm(p*2.4+vec2(t*.04,t*.03))-.5)+.1*sin(t*.2));col+=soft*k*.22;
 vec2 sp=(uv-.5)*vec2(asp,1.);float s=stars(sp+m*.02+vec2(0.,sc*.22),46.,.9,.8)+.7*stars(sp+m*.006+vec2(3.,sc*.09),110.,1.6,.84);
 col+=vec3(.82,.9,1.)*s*(1.-k*.6);
+float tt=t*.085,id=floor(tt),ph=fract(tt);vec2 dir=normalize(vec2(-1.,-.42)),hp=vec2((h(vec2(id,1.))-.15)*asp,.18+.3*h(vec2(id,2.)))+dir*ph*1.7,qq=sp-hp;
+float al=dot(qq,-dir),pe=abs(qq.x*dir.y-qq.y*dir.x);col+=vec3(.86,.93,1.)*smoothstep(.0022,0.,pe)*smoothstep(.2,0.,al)*step(0.,al)*smoothstep(0.,.015,ph)*smoothstep(.2,.09,ph)*.85;
 float v=smoothstep(1.15,.25,length((uv-.5)*vec2(1.,1.25)));o=vec4(col*mix(.55,1.,v),1.);}`;
 function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
 if (gl) try {
@@ -32,11 +38,9 @@ if (gl) try {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT); ready = true; size(); if (still) draw(0); };
   img.src = '/assets/fx-space.webp';
   function size() { const q = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(cv.clientWidth * q), h = Math.round(cv.clientHeight * q); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } }
-  function draw(ms) { const r = host.getBoundingClientRect(), vh = innerHeight, sc = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
-    // the layer only shows once the black sections fill the screen, and leaves before they end
-    box.style.opacity = Math.max(0, Math.min(1, -r.top / (vh * .55))) * Math.max(0, Math.min(1, (r.bottom - vh) / (vh * .22)));
+  function draw(ms) { const sc = cl(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
     mx += (tx - mx) * .05; my += (ty - my) * .05; gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2f(U.m, mx, my); gl.uniform1f(U.t, ms / 1000); gl.uniform1f(U.sc, sc); gl.drawArrays(gl.TRIANGLES, 0, 3); }
-  new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(box); addEventListener('resize', size);
+  seen = true; addEventListener('resize', size);
   addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - .5; ty = .5 - e.clientY / innerHeight; }, { passive: true });
   if (still) addEventListener('scroll', () => ready && draw(0), { passive: true });
   else requestAnimationFrame(function loop(ms) { requestAnimationFrame(loop); if (!ready || !seen || document.hidden || ms - last < 30) return; last = ms; draw(ms); });
